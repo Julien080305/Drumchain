@@ -2,6 +2,12 @@
 
 M5Stack StickS3 上的聚会节奏接龙游戏：设备用喇叭打出一段鼓点，玩家摇腕复述，再自由加拍传给下家；复述错、超时或一拍不加者淘汰，最后存活者获胜。无需电脑、无需网络，烧录后拔线靠内置电池即可玩。
 
+## 实机照片
+
+| 标题页 | 复述回合 |
+| --- | --- |
+| ![标题页](docs/title.jpg) | ![复述回合](docs/repeat.webp) |
+
 ## 玩法流程
 
 1. 标题页按 **A** 进入人数设置：**A** 加人、**B** 减人（2–8 人），长按 **A** 确认开局
@@ -38,22 +44,18 @@ arduino-cli compile --upload -p COM5 --fqbn "esp32:esp32:esp32s3:FlashSize=8M,PS
 # 烧录完成后单击电源键运行
 ```
 
-## 视觉与素材生成
+## 视觉与素材
 
-标题页为概念图逐像素烘焙：`tools/genart.js` 将 `vibe_images/drumchain-title-concept_*.png` 盒式降采样到 240×135，抠出吉祥物精灵，替换占位 logo 区与水印，输出 `DrumChain/art.h`（PROGMEM RGB565 数组）。注意 M5GFX `pushImage` 按屏幕字节序直拷 uint16 源，数组需高低字节交换（swap565）。
+标题页为逐像素烘焙的复古掌机像素风：背景暗橙纵向渐变、橙色双线边框、青色角标、漂浮音符与肉色鼓面吉祥物。烘焙产物 `DrumChain/art.h`（PROGMEM RGB565 数组）已直接提交，开箱即编译。
 
-```bash
-cd tools && npm install && node genart.js
-```
-
-`vibe_images/` 中另两张为落选方向（霓虹 / 祭典）的概念稿，仅作设计记录。
+`tools/genart.js` 保留作生成工艺记录（盒式降采样 → 抠图 → 占位区替换 → swap565 字节序输出）；其源概念图已删除、不随仓库分发，如需重新生成请自备源图并修改脚本内 `SRC` 路径。注意 M5GFX `pushImage` 按屏幕字节序直拷 uint16 源，数组需高低字节交换（swap565）。
 
 ## 目录结构
 
 ```
 DrumChain/   游戏固件（DrumChain.ino + 烘焙素材 art.h）
 tools/       素材生成脚本（genart.js，依赖 pngjs）
-vibe_images/ 概念图原稿
+docs/        实机照片
 ```
 
 ## 平衡性参数
